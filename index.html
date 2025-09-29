@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metro Morality</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="info">
+        <div id="timer">Time: 40</div>
+        <div id="checkpoints">Checkpoints: 0/5</div>
+        <div id="distance">Distance to train: 100m</div>
+    </div>
+    <!-- Background music is handled in main.js using the local mp3 file -->
+<button id="music-toggle">Toggle Music</button>
+    <div id="character-selection" class="modal">
+        <div class="modal-content">
+            <h2>Character Selection</h2>
+            <input type="text" id="name" placeholder="Enter your name">
+            <label for="gender">Gender:</label>
+            <select id="gender">
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+            </select>
+            <button id="start-game">Start Game</button>
+        </div>
+    </div>
+    <div id="instructions-modal" class="modal">
+        <div class="modal-content">
+            <h2>Instructions</h2>
+            <p>Use the keys (W or S) to move forward or backward the platform.</p>
+            <p>When a scene is triggered, use the arrow keys to select a choice and press Enter to confirm.</p>
+            <button id="start-game-from-instructions">Start Game</button>
+        </div>
+    </div>
+    <!-- Scene Modal for choices -->
+    <div id="scene-modal" class="modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.7); z-index:1000; align-items:center; justify-content:center;">
+        <div class="modal-content" style="background:#fff; padding:2em; border-radius:10px; max-width:400px; margin:auto;">
+            <h2 id="scene-title"></h2>
+            <p id="scene-description"></p>
+            <ul id="choices" style="list-style:none; padding:0;"></ul>
+        </div>
+    </div>
+
+    <!-- Joystick for mobile -->
+    <div id="joystick-container" style="position:fixed; bottom:20px; left:50%; transform:translateX(-50%); z-index:999;"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/nipplejs/dist/nipplejs.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
