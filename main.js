@@ -510,7 +510,11 @@ document.addEventListener("DOMContentLoaded", function() {
 
             // Boundaries: lock Z axis for straight movement
             character.position.z = 0;
-            character.position.x = Math.max(-9, Math.min(24, character.position.x));
+            character.position.x = Math.max(-9, Math.min(100, character.position.x));
+
+            // Update distance to train: train is at x=24, player starts at x=-9
+            // When player reaches x=24, distance is 0
+            distanceToTrain = Math.max(0, Math.round(24 - character.position.x));
 
             // 3rd person camera: follows behind character, offset on X axis
             camera.position.x = character.position.x - 4;
